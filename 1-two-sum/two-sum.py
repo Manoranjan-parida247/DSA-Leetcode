@@ -9,4 +9,4 @@ class Solution:
             else:
                 map[nums[i]] = i
         
-        return None
+        return []
