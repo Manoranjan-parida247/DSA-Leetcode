@@ -3,11 +3,17 @@ class Solution:
         map = {}
 
         for s in strs:
-            sorted_s = ''.join(sorted(s))
+            freq = [0] * 26
 
-            if sorted_s not in map:
-                map[sorted_s] = [s]
+            for c in s:
+                idx = ord(c) - ord('a')
+                freq[idx] += 1
+
+            key = tuple(freq)
+
+            if key not in map:
+                map[key] = [s]
             else:
-                map[sorted_s].append(s)
-        # print(type(map.values()))
+                map[key].append(s)
+
         return list(map.values())
